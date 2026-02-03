@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Katherine ❤️</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+            cursor: default;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .heart-decoration {
+            position: absolute;
+            color: rgba(255, 105, 180, 0.2);
+            font-size: 2rem;
+            z-index: 0;
+        }
+        
+        .heart-1 { top: 10px; left: 10px; }
+        .heart-2 { top: 50px; right: 20px; }
+        .heart-3 { bottom: 40px; left: 30px; }
+        .heart-4 { bottom: 20px; right: 40px; }
+        
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            color: #d63384;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .katherine-name {
+            color: #ff4081;
+            font-size: 3.5rem;
+            margin: 20px 0;
+            font-family: 'Georgia', serif;
+            text-shadow: 2px 2px 8px rgba(255, 64, 129, 0.3);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .question {
+            font-size: 2.2rem;
+            color: #c2185b;
+            margin: 30px 0;
+            line-height: 1.4;
+        }
+        
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+            position: relative;
+            min-height: 120px;
+        }
+        
+        .btn {
+            padding: 18px 40px;
+            font-size: 1.8rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-yes {
+            background: linear-gradient(to right, #ff4081, #ff79a6);
+            color: white;
+            z-index: 2;
+        }
+        
+        .btn-yes:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(255, 64, 129, 0.4);
+        }
+        
+        .btn-yes:active {
+            transform: scale(0.98);
+        }
+        
+        .btn-no {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+            position: relative;
+            transition: all 0.2s ease;
+        }
+        
+        /* Efecto para cuando el cursor está cerca del botón No */
+        .btn-no:hover {
+            transform: scale(1.05);
+        }
+        
+        .gif-container {
+            margin: 40px auto;
+            max-width: 400px;
+            display: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 1s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .gif-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .message {
+            font-size: 1.8rem;
+            color: #d63384;
+            margin-top: 30px;
+            font-weight: bold;
+            display: none;
+            animation: fadeIn 1s ease;
+        }
+        
+        .hearts-fall {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        
+        .falling-heart {
+            position: absolute;
+            color: #ff4081;
+            font-size: 24px;
+            opacity: 0.7;
+            animation: fall linear forwards;
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        footer {
+            margin-top: 30px;
+            color: #fff;
+            font-size: 1rem;
+            text-align: center;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .katherine-name { font-size: 2.8rem; }
+            .question { font-size: 1.8rem; }
+            .btn { padding: 15px 30px; font-size: 1.5rem; }
+            .buttons-container { gap: 20px; min-height: 110px; }
+        }
+        
+        @media (max-width: 480px) {
+            .container { padding: 20px; }
+            h1 { font-size: 1.8rem; }
+            .katherine-name { font-size: 2.2rem; }
+            .question { font-size: 1.5rem; }
+            .btn { padding: 12px 24px; font-size: 1.3rem; }
+            .buttons-container { min-height: 100px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-fall" id="heartsFall"></div>
+    
+    <div class="container">
+        <div class="heart-decoration heart-1">❤️</div>
+        <div class="heart-decoration heart-2">❤️</div>
+        <div class="heart-decoration heart-3">❤️</div>
+        <div class="heart-decoration heart-4">❤️</div>
+        
+        <div class="content">
+            <h1>San Valentín Especial</h1>
+            <div class="katherine-name">Katherine</div>
+            <div class="question">¿Quieres ser mi San Valentín?</div>
+            
+            <div class="buttons-container">
+                <button class="btn btn-yes" id="yesBtn">¡Sí! ❤️</button>
+                <button class="btn btn-no" id="noBtn">No 💔</button>
+            </div>
+            
+            <div class="gif-container" id="gifContainer">
+                <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="Pingüinos enamorados">
+            </div>
+            
+            <div class="message" id="message">¡Sabía que dirías que sí! ¡Feliz San Valentín! 🐧❤️🐧</div>
+        </div>
+    </div>
+    
+    <footer>
+        Creado con ❤️ para Katherine - ¡Feliz San Valentín!
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const gifContainer = document.getElementById('gifContainer');
+            const message = document.getElementById('message');
+            const heartsFall = document.getElementById('heartsFall');
+            const buttonsContainer = document.querySelector('.buttons-container');
+            
+            // Variables para controlar el movimiento del botón "No"
+            let gifShown = false;
+            let isNoButtonMoving = false;
+            let moveTimeout;
+            
+            // Obtener dimensiones del contenedor de botones
+            const containerRect = buttonsContainer.getBoundingClientRect();
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+            
+            // Calcular límites de movimiento dentro del contenedor
+            const maxX = containerRect.width - btnWidth;
+            const maxY = containerRect.height - btnHeight;
+            
+            // Función para mover el botón "No" a una posición aleatoria
+            function moveNoButton() {
+                if (gifShown) return; // No mover si ya se mostró el GIF
+                
+                // Generar posiciones aleatorias dentro del contenedor
+                const randomX = Math.floor(Math.random() * maxX);
+                const randomY = Math.floor(Math.random() * maxY);
+                
+                // Aplicar la nueva posición
+                noBtn.style.position = 'absolute';
+                noBtn.style.left = `${randomX}px`;
+                noBtn.style.top = `${randomY}px`;
+                
+                // Añadir un pequeño efecto visual
+                noBtn.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    noBtn.style.transform = 'scale(1)';
+                }, 150);
+                
+                isNoButtonMoving = false;
+            }
+            
+            // Detectar cuando el cursor se acerca al botón "No"
+            noBtn.addEventListener('mouseenter', function() {
+                if (!isNoButtonMoving && !gifShown) {
+                    isNoButtonMoving = true;
+                    
+                    // Mover el botón inmediatamente
+                    moveNoButton();
+                }
+            });
+            
+            // También mover el botón cuando el cursor esté cerca (no solo cuando entre)
+            document.addEventListener('mousemove', function(e) {
+                if (gifShown) return;
+                
+                // Obtener posición del cursor
+                const mouseX = e.clientX;
+                const mouseY = e.clientY;
+                
+                // Obtener posición del botón "No"
+                const btnRect = noBtn.getBoundingClientRect();
+                const btnCenterX = btnRect.left + btnRect.width / 2;
+                const btnCenterY = btnRect.top + btnRect.height / 2;
+                
+                // Calcular distancia entre el cursor y el botón
+                const distance = Math.sqrt(
+                    Math.pow(mouseX - btnCenterX, 2) + 
+                    Math.pow(mouseY - btnCenterY, 2)
+                );
+                
+                // Si el cursor está a menos de 100px del botón y no se está moviendo ya
+                if (distance < 100 && !isNoButtonMoving && !gifShown) {
+                    isNoButtonMoving = true;
+                    
+                    // Limpiar timeout anterior si existe
+                    if (moveTimeout) clearTimeout(moveTimeout);
+                    
+                    // Programar movimiento después de un pequeño retraso
+                    moveTimeout = setTimeout(() => {
+                        moveNoButton();
+                    }, 50);
+                }
+            });
+            
+            // Acción para el botón "Sí"
+            yesBtn.addEventListener('click', function() {
+                if (!gifShown) {
+                    // Mostrar el GIF
+                    gifContainer.style.display = 'block';
+                    message.style.display = 'block';
+                    gifShown = true;
+                    
+                    // Crear efecto de lluvia de corazones
+                    createHearts();
+                    
+                    // Reproducir sonido de éxito
+                    playSuccessSound();
+                    
+                    // Cambiar el texto del botón "Sí"
+                    yesBtn.textContent = "¡Gracias! 🥰";
+                    yesBtn.disabled = true;
+                    
+                    // El botón "No" seguirá visible pero ya no se moverá
+                    noBtn.style.cursor = 'default';
+                    noBtn.style.opacity = '0.7';
+                    noBtn.style.transform = 'scale(1)';
+                    
+                    // Añadir un mensaje divertido al botón "No"
+                    noBtn.textContent = "Demasiado tarde 😊";
+                }
+            });
+            
+            // Función para crear corazones que caen
+            function createHearts() {
+                // Crear 50 corazones que caen
+                for (let i = 0; i < 50; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        heart.classList.add('falling-heart');
+                        heart.innerHTML = '❤️';
+                        
+                        // Posición aleatoria en la parte superior
+                        heart.style.left = Math.random() * 100 + 'vw';
+                        heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                        
+                        // Duración y retardo aleatorio para la animación
+                        const duration = Math.random() * 3 + 2;
+                        const delay = Math.random() * 2;
+                        heart.style.animationDuration = duration + 's';
+                        heart.style.animationDelay = delay + 's';
+                        
+                        heartsFall.appendChild(heart);
+                        
+                        // Eliminar el corazón después de que termine la animación
+                        setTimeout(() => {
+                            heart.remove();
+                        }, (duration + delay) * 1000);
+                    }, i * 100);
+                }
+            }
+            
+            // Función para reproducir sonido (si el usuario interactuó con la página)
+            function playSuccessSound() {
+                // Solo reproducir sonido si el usuario ya interactuó con la página
+                try {
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    
+                    // Crear un sonido de campana para éxito
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.frequency.value = 523.25; // Nota Do
+                    oscillator.type = 'sine';
+                    
+                    gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 1);
+                    
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 1);
+                } catch (e) {
+                    console.log("Audio no disponible o usuario no ha interactuado con la página");
+                }
+            }
+            
+            // Añadir algunos corazones flotantes al cargar la página
+            createHearts();
+        });
+    </script>
+</body>
+</html>
